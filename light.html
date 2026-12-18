@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Stage is Set... ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0d0d11;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+      text-align: center;
+      transition: background 1.2s ease;
+    }
+
+    /* Warm lit room glow when lights are turned on */
+    body.lights-on {
+      background: radial-gradient(circle at top center, #3b1d2a 0%, #1a1019 55%, #0d0d11 100%);
+    }
+
+    /* Diwali / Fairy Light Strings Container */
+    .light-strings {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      z-index: 5;
+    }
+
+    body.lights-on .light-strings {
+      opacity: 1;
+    }
+
+    .string-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      width: 100%;
+      position: relative;
+      padding: 0 6px;
+    }
+
+    /* Wire connecting the bulbs */
+    .string-row::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: -10px;
+      right: -10px;
+      height: 2px;
+      background: #2f2f38;
+      border-radius: 50%;
+    }
+
+    .row-2 {
+      margin-top: 28px;
+      transform: translateY(-4px);
+    }
+
+    .bulb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .wire-drop {
+      width: 2px;
+      height: 18px;
+      background: #2f2f38;
+    }
+
+    .bulb-wrap:nth-child(even) .wire-drop {
+      height: 28px;
+    }
+
+    .bulb {
+      width: 14px;
+      height: 18px;
+      border-radius: 50% 50% 45% 45%;
+      background: #333;
+      position: relative;
+      transition: background 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    /* Glowing Diwali bulb colors when lights are on */
+    body.lights-on .bulb {
+      animation: twinkle 1.6s infinite alternate ease-in-out;
+    }
+
+    body.lights-on .bulb.c1 {
+      background: #ffda79;
+      box-shadow: 0 0 12px #ffda79, 0 0 28px #ffa502, 0 0 42px rgba(255, 165, 2, 0.5);
+      animation-delay: 0s;
+    }
+    body.lights-on .bulb.c2 {
+      background: #ff758f;
+      box-shadow: 0 0 12px #ff758f, 0 0 28px #ff4d6d, 0 0 42px rgba(255, 77, 109, 0.5);
+      animation-delay: 0.4s;
+    }
+    body.lights-on .bulb.c3 {
+      background: #70a1ff;
+      box-shadow: 0 0 12px #70a1ff, 0 0 28px #1e90ff, 0 0 42px rgba(30, 144, 255, 0.45);
+      animation-delay: 0.8s;
+    }
+    body.lights-on .bulb.c4 {
+      background: #7bed9f;
+      box-shadow: 0 0 12px #7bed9f, 0 0 28px #2ed573, 0 0 42px rgba(46, 213, 115, 0.45);
+      animation-delay: 1.1s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.72; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Center Stage Content */
+    .stage-content {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 340px;
+    }
+
+    .heading {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #f5f6fa;
+      transition: text-shadow 0.8s ease;
+    }
+
+    body.lights-on .heading {
+      text-shadow: 0 0 18px rgba(255, 190, 118, 0.55);
+    }
+
+    .sub-msg {
+      font-size: 14px;
+      color: #ffdce5;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 1s ease, max-height 1s ease;
+    }
+
+    body.lights-on .sub-msg {
+      opacity: 1;
+      max-height: 60px;
+    }
+
+    /* Glowing Button (matching the reel) */
+    .light-btn {
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7e5f, #ff5252);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255, 94, 87, 0.6), 0 0 36px rgba(255, 94, 87, 0.35);
+      transition: transform 0.2s ease, opacity 0.5s ease, box-shadow 0.3s ease;
+    }
+
+    .light-btn:active {
+      transform: scale(0.96);
+    }
+
+    .light-btn.hidden {
+      display: none;
+    }
+
+    /* Next Button appears after lights turn on */
+    .next-btn {
+      display: none;
+      margin-top: 8px;
+      padding: 13px 34px;
+      border: none;
+      border-radius: 999px;
+      background: #ff6b81;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 107, 129, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .next-btn.show {
+      display: inline-block;
+      animation: fadeUp 0.8s ease;
+    }
+
+    .next-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Connected Diwali / Fairy Lights -->
+  <div class="light-strings" aria-hidden="true">
+    <div class="string-row">
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c1"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c2"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c3"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c4"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c1"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c2"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c3"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c4"></div></div>
+    </div>
+    <div class="string-row row-2">
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c2"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c4"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c1"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c3"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c2"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c1"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c4"></div></div>
+      <div class="bulb-wrap"><div class="wire-drop"></div><div class="bulb c3"></div></div>
+    </div>
+  </div>
+
+  <!-- Center Stage -->
+  <main class="stage-content">
+    <h1 class="heading" id="stageHeading">The Stage is Set...</h1>
+    <p class="sub-msg">Let’s celebrate Suhani turning 20 ✨</p>
+
+    <button class="light-btn" id="lightBtn" onclick="turnOnLights()">
+      💡 Turn On Lights
+    </button>
+
+    <button class="next-btn" id="nextBtn" onclick="goNext()">
+      Next →
+    </button>
+  </main>
+
+  <script>
+    function turnOnLights() {
+      document.body.classList.add('lights-on');
+      document.getElementById('stageHeading').textContent = 'Happy Birthday, Suhani! ✨';
+      document.getElementById('lightBtn').classList.add('hidden');
+      document.getElementById('nextBtn').classList.add('show');
+    }
+
+    function goNext() {
+      window.location.href = 'cake.html';
+    }
+  </script>
+
+</body>
+</html>
