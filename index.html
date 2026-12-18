@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 20th Birthday! 🎂</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Floating Balloons Background */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 40px;
+      height: 50px;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: floatUp 8s infinite ease-in;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      width: 1px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+    .b1 { left: 10%; background: #ff6b81; animation-duration: 7s; }
+    .b2 { left: 30%; background: #feca57; animation-duration: 9s; animation-delay: 1s; }
+    .b3 { left: 55%; background: #5f27cd; animation-duration: 8s; animation-delay: 2s; }
+    .b4 { left: 75%; background: #48dbfb; animation-duration: 10s; animation-delay: 0.5s; }
+    .b5 { left: 90%; background: #ff9ff3; animation-duration: 7.5s; animation-delay: 1.5s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* Main Card */
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 35px 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+      z-index: 10;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ff6b81;
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .cake-icon {
+      font-size: 50px;
+      margin-bottom: 10px;
+      display: block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #2d3436;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #636e72;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 2px solid #dfe6e9;
+      border-radius: 12px;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+      letter-spacing: 2px;
+      transition: border-color 0.3s;
+      margin-bottom: 15px;
+    }
+
+    .pass-input:focus {
+      border-color: #ff6b81;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      background: #ff6b81;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:hover {
+      background: #e84359;
+    }
+
+    .error {
+      color: #d63031;
+      font-size: 13px;
+      margin-top: 12px;
+      min-height: 18px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Balloons -->
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+  <div class="balloon b3"></div>
+  <div class="balloon b4"></div>
+  <div class="balloon b5"></div>
+
+  <!-- Password Card -->
+  <div class="card">
+    <span class="badge">19 Dec 2026 • Turning 20</span>
+    <span class="cake-icon">🎂</span>
+    <h1>Happy Birthday! 🎉</h1>
+    <p>Write pass to move further</p>
+
+    <input 
+      type="text" 
+      id="passwordInput" 
+      class="pass-input" 
+      placeholder="DD-MM-YYYY" 
+      autocomplete="off"
+    >
+    <button class="btn" onclick="checkPassword()">Unlock Surprise ✨</button>
+    <div id="errorMsg" class="error"></div>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+
+      // Checks for 19-12-2006 (also accepts extra spaces like 19 -12-2006 just in case)
+      const cleanedInput = input.replace(/\s+/g, '');
+
+      if (cleanedInput === '19-12-2006') {
+        errorMsg.style.color = '#00b894';
+        errorMsg.textContent = 'Yay! Opening your surprise... 🎁';
+        
+        // Redirects to the second page after 0.8 seconds
+        setTimeout(() => {
+          window.location.href = 'special.html';
+        }, 800);
+      } else {
+        errorMsg.style.color = '#d63031';
+        errorMsg.textContent = 'Oops! Wrong password. Try your birth date (DD-MM-YYYY) 😊';
+      }
+    }
+
+    // Allows pressing "Enter" on mobile keyboard to submit
+    document.getElementById('passwordInput').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        checkPassword();
+      }
+    });
+  </script>
+
+</body>
+</html>
