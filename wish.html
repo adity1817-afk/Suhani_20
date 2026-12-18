@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wish for Suhani ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #3b1d2a 0%, #1a1019 58%, #0d0d11 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Continuous Slow-Motion Stars, Flowers & Sparkles Layer */
+    #ambientLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -80px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 6px 14px rgba(255, 180, 200, 0.25));
+      animation: slowFloat linear forwards;
+    }
+
+    @keyframes slowFloat {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      50% {
+        transform: translateY(-56vh) translateX(var(--drift, 18px)) rotate(140deg) scale(1.05);
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-118vh) translateX(calc(var(--drift, 18px) * -0.5)) rotate(280deg) scale(0.92);
+        opacity: 0;
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd166;
+      font-weight: 700;
+    }
+
+    .hint {
+      font-size: 13.5px;
+      font-style: italic;
+      color: #ffdce5;
+    }
+
+    /* Closed Wish Card */
+    .wish-cover {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      border-radius: 24px;
+      padding: 32px 22px;
+      background: linear-gradient(155deg, #64192b 0%, #2d0d17 65%, #190910 100%);
+      border: 1.5px solid rgba(255, 160, 185, 0.45);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 107, 129, 0.2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+      transition: transform 0.25s ease, opacity 0.35s ease;
+    }
+
+    .wish-cover::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border-radius: 17px;
+      border: 1px dashed rgba(255, 220, 229, 0.32);
+      pointer-events: none;
+    }
+
+    .wish-cover:active {
+      transform: scale(0.97);
+    }
+
+    .wish-cover.hidden {
+      display: none;
+    }
+
+    .cover-icon {
+      font-size: 46px;
+      animation: gentlePulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .cover-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff5f7;
+      letter-spacing: 0.4px;
+    }
+
+    .cover-sub {
+      font-size: 13px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #ffd166;
+      font-weight: 700;
+    }
+
+    /* Opened Wish Card */
+    .wish-card {
+      display: none;
+      width: 100%;
+      background: linear-gradient(180deg, #fff9f6 0%, #ffeef2 100%);
+      color: #2d2328;
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: left;
+      border: 2px solid #ffd1dc;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      position: relative;
+      animation: cardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .wish-card.open {
+      display: block;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-badge {
+      display: block;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #c9184a;
+      margin-bottom: 12px;
+    }
+
+    .wish-text {
+      font-size: 15.2px;
+      line-height: 1.75;
+      color: #36272e;
+      margin-bottom: 18px;
+    }
+
+    .wish-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #9d174d;
+      background: rgba(255, 107, 129, 0.16);
+      border: 1px solid rgba(255, 107, 129, 0.32);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .sign-off {
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #831843;
+    }
+
+    .actions {
+      width: 100%;
+      display: none;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .actions.show {
+      display: flex;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 12px;
+      border: none;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .restart-btn {
+      background: #ff6b81;
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(255, 107, 129, 0.38);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Continuous Slow-Motion Stars, Flowers & Sparkles -->
+  <div id="ambientLayer" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <span class="eyebrow">19 Dec 2026 • Turning 20</span>
+    <p class="hint" id="hintText">Tap the card to open your birthday wish...</p>
+
+    <!-- Closed Wish Card -->
+    <div class="wish-cover" id="wishCover" onclick="openWish()" role="button" tabindex="0" aria-label="Wish for Suhani">
+      <div class="cover-icon">🌸</div>
+      <h1 class="cover-title">Wish for Suhani</h1>
+      <span class="cover-sub">Tap to Open ✨</span>
+    </div>
+
+    <!-- Opened Wish Card -->
+    <article class="wish-card" id="wishCard">
+      <span class="card-badge">Wish for Suhani • 20th Birthday</span>
+      <p class="wish-text">
+        You are now completed 20 year on this beautiful and amazing world—may you achieve and explore all the things you want, and may you gain a lot of followers, views, collaborations, and earn money so that you can wear stylish dresses and do academics also good. May your relationship work out till your old age, and may you stay happy and healthy and eat healthy food.
+      </p>
+      <div class="wish-highlights">
+        <span class="chip">✨ Big Dreams</span>
+        <span class="chip">📈 Views &amp; Collabs</span>
+        <span class="chip">👗 Style + Academics</span>
+        <span class="chip">💛 Forever Bond</span>
+        <span class="chip">🥗 Happy &amp; Healthy</span>
+      </div>
+      <div class="sign-off">— Always cheering for you</div>
+    </article>
+
+    <div class="actions" id="actionRow">
+      <button class="btn close-btn" onclick="closeWish()">Close Card</button>
+      <button class="btn restart-btn" onclick="goStart()">Next </button>
+    </div>
+  </main>
+
+  <script>
+    const ambientSymbols = ['⭐', '🌟', '🌸', '🌺', '🌷', '✨', '🦋', '💫'];
+    const ambientLayer = document.getElementById('ambientLayer');
+
+    function spawnFloater() {
+      const el = document.createElement('span');
+      el.className = 'floater';
+      el.textContent = ambientSymbols[Math.floor(Math.random() * ambientSymbols.length)];
+
+      const left = Math.random() * 94;
+      const drift = (Math.random() * 52 - 26).toFixed(1) + 'px';
+      const duration = (11 + Math.random() * 7).toFixed(1); // Slow motion
+      const size = (16 + Math.random() * 14).toFixed(0) + 'px';
+
+      el.style.left = left + '%';
+      el.style.fontSize = size;
+      el.style.setProperty('--drift', drift);
+      el.style.animationDuration = duration + 's';
+
+      ambientLayer.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, (parseFloat(duration) + 0.6) * 1000);
+    }
+
+    // Gentle initial drift + continuous slow-motion stream
+    for (let i = 0; i < 8; i++) {
+      setTimeout(spawnFloater, i * 450);
+    }
+    const ambientTimer = setInterval(spawnFloater, 950);
+
+    function openWish() {
+      document.getElementById('wishCover').classList.add('hidden');
+      document.getElementById('wishCard').classList.add('open');
+      document.getElementById('actionRow').classList.add('show');
+      document.getElementById('hintText').textContent = 'Here is to your brightest chapter yet ✨';
+
+      // Soft celebratory burst of stars & flowers on open
+      for (let i = 0; i < 10; i++) {
+        setTimeout(spawnFloater, i * 110);
+      }
+    }
+
+    function closeWish() {
+      document.getElementById('wishCard').classList.remove('open');
+      document.getElementById('actionRow').classList.remove('show');
+      document.getElementById('wishCover').classList.remove('hidden');
+      document.getElementById('hintText').textContent = 'Tap the card to open your birthday wish...';
+    }
+
+    function goStart() {
+      clearInterval(ambientTimer);
+      window.location.href = 'letter.html';
+    }
+  </script>
+
+</body>
+</html>

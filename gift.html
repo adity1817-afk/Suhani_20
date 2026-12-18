@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Gifts for Suhani 🌿</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+      padding: 20px;
+      color: #2d3436;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(8px);
+      border-radius: 26px;
+      padding: 24px 20px 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #2d6a4f;
+      color: #edf6f9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 23px;
+      color: #2d3436;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #5c677d;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    /* Plant Tap Box */
+    .plant-box {
+      background: linear-gradient(180deg, #f4fbf7 0%, #e6f4ec 100%);
+      border: 2px dashed #52b788;
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plant-box:active {
+      transform: scale(0.97);
+    }
+
+    .plant-emoji {
+      font-size: 64px;
+      line-height: 1.1;
+      display: inline-block;
+      transition: transform 0.35s ease;
+    }
+
+    .plant-box.opened .plant-emoji {
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    .tap-hint {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2d6a4f;
+    }
+
+    /* Hidden Note Revealed on Tap */
+    .note-panel {
+      display: none;
+      text-align: left;
+      background: #ffffff;
+      border-left: 4px solid #40916c;
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #2d3436;
+    }
+
+    .note-panel.show {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .note-panel p + p {
+      margin-top: 9px;
+    }
+
+    /* Why This Gift Symbols */
+    .symbols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .symbol-chip {
+      background: #fff5f7;
+      border: 1px solid #ffd6e0;
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: #4a3f45;
+    }
+
+    .symbol-chip strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 3px;
+    }
+
+    /* Real Gift Box */
+    .real-gift-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff6b81, #e84359);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(232, 67, 89, 0.3);
+      transition: transform 0.2s ease;
+      margin-bottom: 12px;
+    }
+
+    .real-gift-btn:active {
+      transform: scale(0.97);
+    }
+
+    .real-gift-box {
+      display: none;
+      background: #fff8f0;
+      border: 2px solid #ffd166;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #3d2c2e;
+    }
+
+    .real-gift-box.open {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .next-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: #2d3436;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <span class="badge">19 Dec 2026 • Turning 20</span>
+    <h1>A Little Green Gift for you Suhani</h1>
+    <p class="subtitle">
+      Just like this green plant, I hope your life stays full of freshness, peace, and <em>haryali</em>.
+    </p>
+
+    <!-- Tap-to-Open Plant Emoji -->
+    <div class="plant-box" id="plantBox" onclick="togglePlantNote()" role="button" tabindex="0">
+      <div class="plant-emoji" aria-label="Handmade green plant">🪴</div>
+      <div class="tap-hint" id="tapHint">Tap the plant to read my note 🌱</div>
+    </div>
+
+    <!-- Exact Note Revealed on Tap -->
+    <section class="note-panel" id="notePanel">
+      <p>Life is like a plant; it doesn't grow overnight. It needs time, patience, care and the right environment to bloom.</p>
+      <p>And one more thing! I didn't make this little handmade plant myself. But the day I learn how to make one, I'll definitely make a special one just for you.
+      Still learning coding, but I know enough to create a little birthday website just for you. Every bit of it is made by me, not AI. 💻❤️  ❤️</p>
+      <p>Until then, let this little plant remind you that every new beginning can grow into something beautiful.</p>
+      <p>Keep growing, keep exploring and keep blooming!<br><strong>Happy Birthday, Suhani! 🌿</strong></p>
+    </section>
+
+    <!-- Symbols of Why You Chose This Gift -->
+    <div class="symbols">
+      <div class="symbol-chip"><strong>🌿</strong>Haryali &amp; fresh start</div>
+      <div class="symbol-chip"><strong>⏳</strong>Patience &amp; care</div>
+      <div class="symbol-chip"><strong>🧶</strong>Promise to learn</div>
+    </div>
+
+    <!-- Real Gift Reveal on the Same Page -->
+    <button class="real-gift-btn" onclick="openRealGift()">🎁 Open My Real Gift</button>
+
+    <div class="real-gift-box" id="realGiftBox">
+      <strong>Your Real Gift:</strong><br>
+      <!-- Replace the text below with your actual real gift details before sharing -->
+      This handmade green plant is waiting for you ! ✨
+    </div>
+
+    <button class="next-btn" onclick="goNext()">Next →</button>
+  </main>
+
+  <script>
+    function togglePlantNote() {
+      const box = document.getElementById('plantBox');
+      const panel = document.getElementById('notePanel');
+      const hint = document.getElementById('tapHint');
+
+      box.classList.toggle('opened');
+      panel.classList.toggle('show');
+      hint.textContent = panel.classList.contains('show')
+        ? 'Tap again to fold the note 🌱'
+        : 'Tap the plant to read my note 🌱';
+    }
+
+    function openRealGift() {
+      document.getElementById('realGiftBox').classList.add('open');
+    }
+
+    function goNext() {
+      window.location.href = 'wish.html';
+    }
+  </script>
+
+</body>
+</html>

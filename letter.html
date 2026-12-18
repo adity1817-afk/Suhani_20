@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter, Just For You 💌</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #3b1d2a 0%, #1a1019 58%, #0d0d11 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd166;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 25px;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+    }
+
+    .hint {
+      font-size: 13.5px;
+      font-style: italic;
+      color: #ffdce5;
+      margin-bottom: 6px;
+    }
+
+    /* Closed Envelope Card */
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #5c1625 0%, #2a0c14 100%);
+      border: 1.5px solid rgba(255, 107, 129, 0.45);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 77, 109, 0.18);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.25s ease, opacity 0.4s ease;
+    }
+
+    .envelope-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Decorative Envelope Flap Lines */
+    .envelope-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(255, 107, 129, 0.22) 0%, rgba(255, 107, 129, 0.04) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      pointer-events: none;
+    }
+
+    .envelope-card::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 220, 229, 0.22);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .seal {
+      position: relative;
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff758f, #c9184a);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 107, 129, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .tap-label {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffe5ec;
+    }
+
+    .envelope-card.hidden {
+      display: none;
+    }
+
+    /* Opened Letter Sheet */
+    .letter-sheet {
+      display: none;
+      width: 100%;
+      background: #fff9f5;
+      color: #2d2328;
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: left;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+      border: 2px solid #ffd6e0;
+      position: relative;
+      animation: unfold 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter-sheet.open {
+      display: block;
+    }
+
+    .letter-sheet::before {
+      content: '✉';
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ff6b81;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      box-shadow: 0 6px 14px rgba(232, 67, 89, 0.4);
+    }
+
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-header {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #c9184a;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .letter-body {
+      font-size: 15px;
+      line-height: 1.72;
+      color: #3a2d32;
+      margin-bottom: 18px;
+    }
+
+    .letter-sign {
+      font-size: 14px;
+      font-weight: 600;
+      color: #9d174d;
+      text-align: right;
+    }
+
+    .actions {
+      width: 100%;
+      display: none;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .actions.show {
+      display: flex;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 12px;
+      border: none;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .seal-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .finish-btn {
+      background: #ff6b81;
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(255, 107, 129, 0.38);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+    <span class="eyebrow">19 Dec 2026 • Turning 20</span>
+    <h1>A LETTER, JUST FOR YOU</h1>
+    <p class="hint" id="hintText">Tap the heart to unseal your message...</p>
+
+    <!-- Envelope Shape Card -->
+    <div class="envelope-card" id="envelopeCard" onclick="openLetter()" title="Tap to read">
+      <div class="seal">❤️</div>
+      <span class="tap-label">TAP TO READ</span>
+    </div>
+
+    <!-- Unsealed Letter -->
+    <article class="letter-sheet" id="letterSheet">
+      <div class="letter-header">For Suhani</div>
+      <p class="letter-body">
+        School gave me two best friends who will always have a place of their own, and college gave me you and Astha—equally close, equally irreplaceable. Everyone holds a different kind of importance, and I’m grateful our three-idiot circle feels so real. I hope we still find our way back to each other after our bachelor’s degree. I may miss the midnight Maggi runs because I’m fiercely loyal to my sleep, but I’m always there for the stories the next morning.
+      </p>
+      <div class="letter-sign">— Your hostel &amp; college idiot
+      -By Adity</div>
+    </article>
+
+    <div class="actions" id="actionRow">
+      <button class="btn seal-btn" onclick="closeLetter()">Fold Back</button>
+      <button class="btn finish-btn" onclick="goStart()">Back to start </button>
+    </div>
+  </main>
+
+  <script>
+    function openLetter() {
+      document.getElementById('envelopeCard').classList.add('hidden');
+      document.getElementById('letterSheet').classList.add('open');
+      document.getElementById('actionRow').classList.add('show');
+      document.getElementById('hintText').textContent = 'Saved for the three-idiot vault ✨';
+    }
+
+    function closeLetter() {
+      document.getElementById('letterSheet').classList.remove('open');
+      document.getElementById('actionRow').classList.remove('show');
+      document.getElementById('envelopeCard').classList.remove('hidden');
+      document.getElementById('hintText').textContent = 'Tap the heart to unseal your message...';
+    }
+
+    function goStart() {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+</body>
+</html>
