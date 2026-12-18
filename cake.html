@@ -1,0 +1,525 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make a Wish & Cut the Cake 🎂</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #3b1d2a 0%, #1a1019 58%, #0d0d11 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Continuous Slow-Motion Balloons Layer (above the card) */
+    #balloonLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -130px;
+      width: 44px;
+      height: 56px;
+      border-radius: 50% 50% 46% 46%;
+      opacity: 0.88;
+      pointer-events: none;
+      box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.18), 0 8px 20px rgba(0, 0, 0, 0.2);
+      animation: slowRise linear forwards;
+    }
+
+    .balloon::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 11px;
+      width: 10px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transform: rotate(-18deg);
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -34px;
+      left: 50%;
+      width: 1.5px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: translateX(-50%);
+    }
+
+    @keyframes slowRise {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(-58vh) translateX(var(--sway, 16px)) rotate(5deg);
+      }
+      92% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-122vh) translateX(calc(var(--sway, 16px) * -0.6)) rotate(-4deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main Card */
+    .stage-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 24px 18px 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 107, 129, 0.25);
+      border: 1px solid rgba(255, 107, 129, 0.55);
+      color: #ffdce5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .status-text {
+      font-size: 13.5px;
+      color: #ffdce5;
+      min-height: 22px;
+      margin-bottom: 16px;
+    }
+
+    /* Table & Cake Area */
+    .table-scene {
+      position: relative;
+      width: 100%;
+      height: 255px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .cake-wrap {
+      position: relative;
+      width: 210px;
+      height: 175px;
+      cursor: pointer;
+      z-index: 4;
+      transform: translateY(18px);
+      transition: transform 0.25s ease;
+    }
+
+    .cake-wrap:active {
+      transform: translateY(18px) scale(0.97);
+    }
+
+    /* Candles */
+    .candles {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 22px;
+      z-index: 6;
+    }
+
+    .candle {
+      position: relative;
+      width: 12px;
+      height: 44px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff0f3,
+        #fff0f3 6px,
+        #ff6b81 6px,
+        #ff6b81 12px
+      );
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff7ae 0%, #ffa502 55%, #ff4757 100%);
+      box-shadow: 0 0 14px #ffd166, 0 0 28px #ff7b00;
+      animation: flicker 0.35s infinite alternate ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(230, 230, 240, 0.55);
+      opacity: 0;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .blown .smoke {
+      animation: puffSmoke 1.6s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(0.94) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.08) rotate(3deg); }
+    }
+
+    @keyframes puffSmoke {
+      0% { opacity: 0.7; transform: translateX(-50%) translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-38px) scale(2.2); }
+    }
+
+    /* Cake Layers */
+    .cake-tier-top {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 144px;
+      height: 46px;
+      background: linear-gradient(180deg, #ff9ebb 0%, #ff6b81 100%);
+      border-radius: 14px 14px 8px 8px;
+      box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .cake-tier-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 186px;
+      height: 54px;
+      background: linear-gradient(180deg, #ffd6e0 0%, #f48fb1 100%);
+      border-radius: 14px 14px 10px 10px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Cut Slice Effect */
+    .cut-line {
+      position: absolute;
+      bottom: 10px;
+      right: 26px;
+      width: 6px;
+      height: 98px;
+      background: rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      transform: skewX(-10deg);
+      transition: opacity 0.4s ease;
+      z-index: 5;
+    }
+
+    .cake-slice {
+      position: absolute;
+      bottom: 10px;
+      right: -24px;
+      width: 58px;
+      height: 92px;
+      background: linear-gradient(180deg, #ff85a1 0%, #f48fb1 100%);
+      border-radius: 6px 14px 12px 6px;
+      opacity: 0;
+      transform: translateX(0) translateY(0) rotate(0deg);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      z-index: 6;
+    }
+
+    .cake-wrap.cut .cut-line {
+      opacity: 1;
+    }
+
+    .cake-wrap.cut .cake-slice {
+      opacity: 1;
+      transform: translateX(28px) translateY(-14px) rotate(12deg);
+    }
+
+    /* Table Surface */
+    .table-top {
+      width: 100%;
+      height: 36px;
+      background: linear-gradient(180deg, #7c4a32 0%, #4e2c1c 100%);
+      border-radius: 18px 18px 10px 10px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+      border-top: 3px solid rgba(255, 224, 196, 0.25);
+    }
+
+    /* Controls */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      padding: 13px 12px;
+      border: none;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.3s ease, background 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .blow-btn {
+      background: linear-gradient(135deg, #ffbe0b, #fb5607);
+      color: #1a1019;
+    }
+
+    .music-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .next-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #ff6b81;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 107, 129, 0.38);
+    }
+
+    .next-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Continuous Slow-Motion Balloons -->
+  <div id="balloonLayer" aria-hidden="true"></div>
+
+  <main class="stage-card">
+    <span class="badge">19 Dec 2026 • Turning 20</span>
+    <h1>Happy Birthday, Suhani! 🎂</h1>
+    <p class="status-text" id="statusText">Tap "Blow Candles", then touch the cake to cut it ✨</p>
+
+    <div class="table-scene">
+      <div class="cake-wrap" id="cakeWrap" onclick="cutCake()" title="Tap cake to cut">
+        <div class="candles">
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        </div>
+        <div class="cake-tier-top"></div>
+        <div class="cake-tier-bottom"></div>
+        <div class="cut-line"></div>
+        <div class="cake-slice"></div>
+      </div>
+      <div class="table-top"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn blow-btn" id="blowBtn" onclick="blowCandles()">💨 Blow Candles</button>
+      <button class="btn music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+    </div>
+
+    <button class="next-btn" onclick="goNext()">Next →</button>
+  </main>
+
+  <script>
+    const balloonColors = [
+      '#ff6b81', '#ffd166', '#c77dff', '#48dbfb', '#ff9ff3', '#7bed9f', '#ff7e5f'
+    ];
+    const balloonLayer = document.getElementById('balloonLayer');
+    let balloonInterval = null;
+    let cakeCutDone = false;
+
+    function spawnBalloon(fastBurst = false) {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      const leftPercent = Math.random() * 92;
+      const sway = (Math.random() * 44 - 22).toFixed(1) + 'px';
+      const duration = fastBurst ? (6.5 + Math.random() * 3.5) : (9.5 + Math.random() * 5.5);
+      const scale = 0.8 + Math.random() * 0.45;
+
+      b.style.left = leftPercent + '%';
+      b.style.background = color;
+      b.style.setProperty('--sway', sway);
+      b.style.animationDuration = duration + 's';
+      b.style.transform = `scale(${scale})`;
+
+      balloonLayer.appendChild(b);
+
+      setTimeout(() => {
+        b.remove();
+      }, (duration + 0.5) * 1000);
+    }
+
+    function startContinuousBalloons() {
+      if (balloonInterval) return;
+      balloonInterval = setInterval(() => spawnBalloon(false), 750);
+    }
+
+    function balloonBurst() {
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => spawnBalloon(true), i * 80);
+      }
+      startContinuousBalloons();
+    }
+
+    function blowCandles() {
+      const cake = document.getElementById('cakeWrap');
+      cake.classList.add('blown');
+      document.getElementById('blowBtn').textContent = '✨ Wish Made!';
+      document.getElementById('statusText').textContent = 'Candles blown! Now touch the cake to cut it 🔪';
+      playBirthdayTune();
+    }
+
+    function cutCake() {
+      const cake = document.getElementById('cakeWrap');
+      cake.classList.add('blown');
+      cake.classList.add('cut');
+
+      if (!cakeCutDone) {
+        cakeCutDone = true;
+        document.getElementById('statusText').textContent = 'Yay! Cake cut — enjoy the balloons & music 🎉';
+        balloonBurst();
+        playBirthdayTune();
+      }
+    }
+
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicLoopTimer = null;
+
+    const notes = [
+      [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [349.23, 0.7], [329.63, 1.2],
+      [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [392.00, 0.7], [349.23, 1.2],
+      [261.63, 0.35], [261.63, 0.35], [523.25, 0.7], [440.00, 0.7], [349.23, 0.7], [329.63, 0.7], [293.66, 1.2],
+      [466.16, 0.35], [466.16, 0.35], [440.00, 0.7], [349.23, 0.7], [392.00, 0.7], [349.23, 1.4]
+    ];
+
+    function playMelodyOnce() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      let time = audioCtx.currentTime + 0.05;
+      notes.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, time);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.exponentialRampToValueAtTime(0.12, time + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur * 0.92);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + dur);
+        time += dur;
+      });
+
+      const totalMs = notes.reduce((acc, [, d]) => acc + d * 1000, 0) + 600;
+      clearTimeout(musicLoopTimer);
+      musicLoopTimer = setTimeout(() => {
+        if (musicPlaying) playMelodyOnce();
+      }, totalMs);
+    }
+
+    function playBirthdayTune() {
+      musicPlaying = true;
+      document.getElementById('musicBtn').textContent = '⏸ Stop Music';
+      playMelodyOnce();
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      if (musicPlaying) {
+        musicPlaying = false;
+        clearTimeout(musicLoopTimer);
+        btn.textContent = '🎵 Play Music';
+      } else {
+        playBirthdayTune();
+      }
+    }
+
+    function goNext() {
+      musicPlaying = false;
+      clearTimeout(musicLoopTimer);
+      clearInterval(balloonInterval);
+      window.location.href = 'gift.html';
+    }
+  </script>
+
+</body>
+</html>

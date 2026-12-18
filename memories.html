@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Memories ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #3b1d2a 0%, #1a1019 58%, #0d0d11 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 24px 18px 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 107, 129, 0.25);
+      border: 1px solid rgba(255, 107, 129, 0.55);
+      color: #ffdce5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .counter {
+      font-size: 13px;
+      color: #ffd166;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* Clickable Photo Frame */
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .photo-frame:active {
+      transform: scale(0.98);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+
+    .photo-frame img.fade {
+      opacity: 0.15;
+      transform: scale(1.03);
+    }
+
+    .tap-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(13, 13, 17, 0.72);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+    }
+
+    .caption {
+      font-size: 14px;
+      color: #ffe5ec;
+      min-height: 22px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* Funny Ending Note */
+    .ending-note {
+      display: none;
+      background: rgba(255, 107, 129, 0.18);
+      border: 1px solid rgba(255, 107, 129, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #fff5f7;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .ending-note.show {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 12px;
+      border: none;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .photo-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .next-btn {
+      background: #ff6b81;
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(255, 107, 129, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <span class="badge">Hostel & College Roll</span>
+    <h1>Special Memories</h1>
+    <div class="counter" id="counterText">Photo 1 of 4 • Tap photo for next</div>
+
+    <div class="photo-frame" onclick="nextPhoto()" title="Tap for next photo">
+      <img id="memoryImg" src="2563.jpg" alt="Suhani memory">
+      <span class="tap-pill" id="tapPill">Tap photo →</span>
+    </div>
+
+    <p class="caption" id="captionText">Peak dramatic energy in the room ✨</p>
+
+    <div class="ending-note" id="endingNote">
+      Okay, confession time: we’ve barely collected any memories so far—looks like our gallery is still on a diet 😅 Guess we’ll have to keep stealing more photos before graduation!
+    </div>
+
+    <div class="actions">
+      <button class="btn photo-btn" id="photoBtn" onclick="nextPhoto()">Next Photo →</button>
+      <button class="btn next-btn" onclick="goNext()">Next →</button>
+    </div>
+  </main>
+
+  <script>
+    const memories = [
+      {
+        src: '2563.jpg',
+        caption: 'Peak dramatic energy in the room ✨'
+      },
+      {
+        src: '2562.jpg',
+        caption: 'Cozy pink-pajama chaos on the floor 💕'
+      },
+      {
+        src: '2561.jpg',
+        caption: 'Hostel room blessings before the madness 🙏'
+      },
+      {
+        src: '1898.jpg',
+        caption: 'Ganesh chaturthi ✌️'
+      }
+    ];
+
+    let currentIndex = 0;
+    let reachedEnd = false;
+
+    const imgEl = document.getElementById('memoryImg');
+    const counterEl = document.getElementById('counterText');
+    const captionEl = document.getElementById('captionText');
+    const endingNoteEl = document.getElementById('endingNote');
+    const tapPillEl = document.getElementById('tapPill');
+    const photoBtnEl = document.getElementById('photoBtn');
+
+    function renderPhoto(index) {
+      imgEl.classList.add('fade');
+      setTimeout(() => {
+        imgEl.src = memories[index].src;
+        captionEl.textContent = memories[index].caption;
+        counterEl.textContent = `Photo ${index + 1} of ${memories.length} • Tap photo for next`;
+        imgEl.classList.remove('fade');
+
+        if (index === memories.length - 1) {
+          reachedEnd = true;
+          endingNoteEl.classList.add('show');
+          tapPillEl.textContent = 'Tap to replay ↻';
+          photoBtnEl.textContent = 'Replay Photos ↻';
+        } else if (!reachedEnd) {
+          tapPillEl.textContent = 'Tap photo →';
+          photoBtnEl.textContent = 'Next Photo →';
+        }
+      }, 180);
+    }
+
+    function nextPhoto() {
+      currentIndex = (currentIndex + 1) % memories.length;
+      renderPhoto(currentIndex);
+    }
+
+    function goNext() {
+      window.location.href = 'letter.html';
+    }
+  </script>
+
+</body>
+</html>
